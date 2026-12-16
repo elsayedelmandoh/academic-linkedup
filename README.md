@@ -1,4 +1,4 @@
-# Academic LinkUp
+# Academic Linkup
 
 An academic recruitment platform for the Egyptian higher-education sector: universities post
 academic openings, students and teachers keep a skill profile, and a cosine-similarity
@@ -17,13 +17,14 @@ Django, Django REST Framework, a pure-Python matching engine and a server-render
 - [Tests](#tests)
 - [Project layout](#project-layout)
 - [Documentation](#documentation)
+- [Graduation project](#graduation-project)
 - [License](#license)
 - [Author](#author)
 
 ## Overview
 
 Hiring in academia runs on lists: a faculty posts an opening, a hundred CVs arrive, and someone
-reads them in order. Academic LinkUp replaces the list with a ranked shortlist. Every posting
+reads them in order. Academic Linkup replaces the list with a ranked shortlist. Every posting
 declares the skills it needs, every candidate declares the skills they have, and the platform
 scores each candidate against each posting with cosine similarity over those two vectors. The
 score comes with the reason: which skills matched, which are missing, and which interests overlap.
@@ -211,6 +212,24 @@ academic-linkedup/
 - [`docs/matching.md`](docs/matching.md) — the vector model, the weighting, worked examples and limits
 - [`docs/api.md`](docs/api.md) — every endpoint with parameters, payloads and permissions
 - [`docs/setup.md`](docs/setup.md) — local setup, Docker, seeding, environment and deployment notes
+
+## Graduation project
+
+The platform was built as a graduation project at the Faculty of Artificial Intelligence,
+Egyptian Russian University, and the printed cover of the project book records it as
+*Academic Linkup: Revolutionizing Education In Egypt*.
+
+![Graduation project cover](assets/academic-linkup-graduation-cover.jpg)
+
+| | |
+| --- | --- |
+| Faculty | Faculty of Artificial Intelligence, Egyptian Russian University |
+| Title on the cover | Academic Linkup: Revolutionizing Education In Egypt |
+| Instructor | Dr. Mohamed Ali |
+| Teaching assistants | Eng. Walid Shaban, Eng. Mohamed Abdeldayem |
+| Group of five | El-Sayed El-Mandoh (205038), Ali Ayman Soliman (205049), Ahmed Mostafa (205067), Mohamed Hesham (205090), Ahmed Khattab (205096) |
+
+The cover artwork is bilingual by design and is reproduced here as printed.
 
 ## License
 

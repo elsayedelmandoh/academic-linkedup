@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Academic LinkUp{% endblock %}</title>
+  <title>{% block title %}Academic Linkup{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
 </head>
 <body>
@@ -12,7 +12,7 @@
     <div class="wrap topbar__inner">
       <a class="brand" href="{% url 'dashboard' %}">
         <span class="brand__mark">AL</span>
-        <span>Academic LinkUp</span>
+        <span>Academic Linkup</span>
       </a>
       {% if user.is_authenticated %}
         <nav class="nav">
@@ -43,7 +43,7 @@
   </main>
 
   <footer class="footer">
-    <div class="wrap">Academic LinkUp &middot; Django + REST API &middot; cosine-similarity matching</div>
+    <div class="wrap">Academic Linkup &middot; Django + REST API &middot; cosine-similarity matching</div>
   </footer>
 </body>
 </html>

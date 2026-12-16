@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Command-line entry point for the Academic LinkUp platform."""
+"""Command-line entry point for the Academic Linkup platform."""
 import os
 import sys
 

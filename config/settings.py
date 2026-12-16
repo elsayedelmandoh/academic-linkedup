@@ -1,4 +1,4 @@
-"""Django settings for the Academic LinkUp platform."""
+"""Django settings for the Academic Linkup platform."""
 import os
 from pathlib import Path
 
