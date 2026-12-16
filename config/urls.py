@@ -12,11 +12,13 @@ from opportunities import api as opportunities_api
 from opportunities import views as opportunities_views
 
 router = DefaultRouter()
-router.register("students", accounts_api.StudentProfileViewSet, basename="student")
-router.register("teachers", accounts_api.TeacherProfileViewSet, basename="teacher")
-router.register("universities", accounts_api.UniversityProfileViewSet, basename="university")
-router.register("opportunities", opportunities_api.OpportunityViewSet, basename="opportunity")
-router.register("applications", opportunities_api.ApplicationViewSet, basename="application")
+# The api- prefix on each basename keeps the generated URL names from colliding
+# with the server-rendered page routes below (for example "opportunity-detail").
+router.register("students", accounts_api.StudentProfileViewSet, basename="api-student")
+router.register("teachers", accounts_api.TeacherProfileViewSet, basename="api-teacher")
+router.register("universities", accounts_api.UniversityProfileViewSet, basename="api-university")
+router.register("opportunities", opportunities_api.OpportunityViewSet, basename="api-opportunity")
+router.register("applications", opportunities_api.ApplicationViewSet, basename="api-application")
 
 urlpatterns = [
     path("admin/", admin.site.urls),

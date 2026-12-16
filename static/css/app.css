@@ -121,6 +121,11 @@ h3 { font-size: 17px; margin: 0 0 4px; font-weight: 600; }
 .table td { padding: 16px 14px 16px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
 .table tr:last-child td { border-bottom: 0; }
 .table--ranked td { vertical-align: middle; }
+.table--openings th:nth-child(1) { width: 27%; }
+.table--openings th:nth-child(2) { width: 15%; }
+.table--openings th:nth-child(3) { width: 9%; }
+.table--openings th:nth-child(5) { width: 11%; }
+.table--openings th:nth-child(6) { width: 15%; }
 .table--ranked td:first-child { width: 24%; }
 .table--ranked td:nth-child(2) { width: 22%; }
 .table td span.muted { display: block; font-size: 12.5px; }
@@ -164,6 +169,7 @@ h3 { font-size: 17px; margin: 0 0 4px; font-weight: 600; }
 .fieldset { border: 1px solid var(--line); border-radius: 11px; padding: 16px 18px; margin: 0 0 20px; }
 .fieldset legend { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); padding: 0 8px; }
 .checks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 16px; font-size: 13.5px; }
+.checks > div { display: contents; }
 .checks label { display: flex; align-items: center; gap: 8px; font-family: inherit; font-size: 13.5px; letter-spacing: 0; text-transform: none; color: var(--text); margin: 0; }
 .checks input { accent-color: var(--gold); width: 15px; height: 15px; }
 

@@ -14,13 +14,13 @@
   <section class="stats">
     <div class="stat"><span class="stat__value">{{ opportunities|length }}</span><span class="stat__label">Open opportunities</span></div>
     <div class="stat"><span class="stat__value">{{ candidate_count }}</span><span class="stat__label">Candidates in the pool</span></div>
-    <div class="stat"><span class="stat__value">4.6k</span><span class="stat__label">Skill links indexed</span></div>
+    <div class="stat"><span class="stat__value">{{ skill_count }}</span><span class="stat__label">Skills in the vocabulary</span></div>
   </section>
 
   <section class="card">
     <h2>Your openings</h2>
     {% if opportunities %}
-      <table class="table">
+      <table class="table table--openings">
         <thead><tr><th>Role</th><th>Type</th><th>City</th><th>Skills</th><th>Posted</th><th></th></tr></thead>
         <tbody>
         {% for opportunity in opportunities %}

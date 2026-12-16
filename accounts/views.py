@@ -5,6 +5,7 @@ from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import TemplateView, UpdateView
 
+from matching.models import Skill
 from matching.services import recommend_for_user
 
 from .forms import StudentProfileForm, TeacherProfileForm
@@ -31,6 +32,7 @@ class DashboardView(LoginRequiredMixin, TemplateView):
             context["candidate_count"] = (
                 StudentProfile.objects.count() + TeacherProfile.objects.count()
             )
+            context["skill_count"] = Skill.objects.count()
         elif user.role in (User.Role.STUDENT, User.Role.TEACHER):
             rows = recommend_for_user(user)
             context["matches"] = rows[:4]
