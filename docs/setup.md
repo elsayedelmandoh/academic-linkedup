@@ -43,8 +43,8 @@ All seeded accounts use the password `demo12345`:
 | University | `hiring@nilevalley.example.edu` |
 | University | `talent@delta-tech.example.edu` |
 | University | `jobs@redsea-univ.example.edu` |
-| Student | `nour.hassan@example.edu`, `youssef.adel@example.edu`, `salma.fathy@example.edu`, `karim.mostafa@example.edu`, `hana.ibrahim@example.edu` |
-| Teacher | `mona.kamel@example.edu`, `tarek.sami@example.edu` |
+| Student | `nour@example.edu`, `youssef@example.edu`, `salma@example.edu`, `karim@example.edu`, `hana@example.edu` |
+| Teacher | `mona@example.edu`, `tarek@example.edu` |
 
 Reset to a clean state:
 

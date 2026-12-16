@@ -32,27 +32,27 @@ UNIVERSITIES = [
 ]
 
 STUDENTS = [
-    ("nour.hassan@example.edu", "Nour Hassan", "MSc student in data science", "Cairo",
+    ("nour@example.edu", "Nour", "MSc student in data science", "Cairo",
      "MSc Data Science", 2027,
      ["Python", "Django", "REST APIs", "SQL", "Machine Learning", "NLP"],
      ["Deep Learning", "Research Methods"],
      "Builds retrieval and ranking services; looking for a research assistantship."),
-    ("youssef.adel@example.edu", "Youssef Adel", "Final-year computer science student", "Giza",
+    ("youssef@example.edu", "Youssef", "Final-year computer science student", "Giza",
      "BSc Computer Science", 2026,
      ["JavaScript", "React", "Python", "SQL"],
      ["Machine Learning"],
      "Front-end developer moving toward full-stack product work."),
-    ("salma.fathy@example.edu", "Salma Fathy", "Information systems graduate", "Mansoura",
+    ("salma@example.edu", "Salma", "Information systems graduate", "Mansoura",
      "BSc Information Systems", 2025,
      ["SQL", "Data Analysis", "Statistics", "Python"],
      ["Teaching"],
      "Analyst interested in institutional research and teaching support."),
-    ("karim.mostafa@example.edu", "Karim Mostafa", "MSc student in computer vision", "Alexandria",
+    ("karim@example.edu", "Karim", "MSc student in computer vision", "Alexandria",
      "MSc Artificial Intelligence", 2027,
      ["Python", "Deep Learning", "Computer Vision", "Machine Learning", "Docker"],
      ["NLP"],
      "Trains vision models on small datasets and ships them in containers."),
-    ("hana.ibrahim@example.edu", "Hana Ibrahim", "English and academic writing tutor", "Hurghada",
+    ("hana@example.edu", "Hana", "English and academic writing tutor", "Hurghada",
      "BSc Computer Science", 2024,
      ["Python", "Teaching", "Curriculum Design", "English"],
      ["Academic Writing"],
@@ -60,10 +60,10 @@ STUDENTS = [
 ]
 
 TEACHERS = [
-    ("mona.kamel@example.edu", "Mona Kamel", "Associate professor, machine learning", "Giza",
+    ("mona@example.edu", "Mona", "Associate professor, machine learning", "Giza",
      "PhD Computer Science", 9,
      ["Machine Learning", "Deep Learning", "Research Methods", "Academic Writing", "Python"]),
-    ("tarek.sami@example.edu", "Tarek Sami", "Lecturer, data and statistics", "Mansoura",
+    ("tarek@example.edu", "Tarek", "Lecturer, data and statistics", "Mansoura",
      "MSc Statistics", 6,
      ["SQL", "Data Analysis", "Statistics", "Python"]),
 ]
@@ -168,7 +168,7 @@ class Command(BaseCommand):
             opportunity.skills.set([skills[name] for name in skill_names])
             rank_candidates_for(opportunity)
 
-        nour = User.objects.get(email="nour.hassan@example.edu")
+        nour = User.objects.get(email="nour@example.edu")
         first = Opportunity.objects.get(title="Research assistant, Arabic NLP")
         Application.objects.get_or_create(
             opportunity=first, applicant=nour,
@@ -182,5 +182,5 @@ class Command(BaseCommand):
         ))
         self.stdout.write(
             f"University login: hiring@nilevalley.example.edu / {PASSWORD}\n"
-            f"Student login:    nour.hassan@example.edu / {PASSWORD}"
+            f"Student login:    nour@example.edu / {PASSWORD}"
         )

@@ -6,7 +6,7 @@ All endpoints except token and registration require a token:
 
 ```bash
 TOKEN=$(curl -s -X POST http://localhost:8000/api/auth/token/ \
-  -d 'username=nour.hassan@example.edu&password=demo12345' | jq -r .token)
+  -d 'username=nour@example.edu&password=demo12345' | jq -r .token)
 curl -H "Authorization: Token $TOKEN" http://localhost:8000/api/opportunities/
 ```
 
@@ -98,7 +98,7 @@ Posting university only (`403` otherwise). Every candidate, best first, with the
   "count": 7,
   "candidates": [
     {
-      "candidate": "Nour Hassan",
+      "candidate": "Nour",
       "kind": "student",
       "score": 0.6939,
       "score_percent": 69.4,

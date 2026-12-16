@@ -122,8 +122,8 @@ six openings. Every seeded account uses the password `demo12345`.
 | Role | Email | Sees |
 | --- | --- | --- |
 | University | `hiring@nilevalley.example.edu` | Its postings and the ranked shortlist for each |
-| Student | `nour.hassan@example.edu` | Openings ranked for that profile |
-| Teacher | `mona.kamel@example.edu` | Openings ranked for that profile |
+| Student | `nour@example.edu` | Openings ranked for that profile |
+| Teacher | `mona@example.edu` | Openings ranked for that profile |
 
 The seed command is idempotent: run it again and it updates the same records instead of
 duplicating them.
@@ -154,7 +154,7 @@ Example — the ranked openings for a student:
 
 ```bash
 TOKEN=$(curl -s -X POST http://localhost:8000/api/auth/token/ \
-  -d 'username=nour.hassan@example.edu&password=demo12345' | jq -r .token)
+  -d 'username=nour@example.edu&password=demo12345' | jq -r .token)
 
 curl -s http://localhost:8000/api/recommendations/ -H "Authorization: Token $TOKEN" | jq
 ```
