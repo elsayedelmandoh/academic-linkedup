@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Post an opportunity &middot; Academic LinkUp{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">New posting</p>
+    <h1>Post an academic opportunity</h1>
+    <p class="lede">The skills you pick here are the dimensions the recommender ranks candidates on.</p>
+  </div>
+</header>
+
+<form method="post" class="card form">
+  {% csrf_token %}
+  <div class="grid-2">
+    <div><label for="{{ form.title.id_for_label }}">Title</label>{{ form.title }}</div>
+    <div><label for="{{ form.city.id_for_label }}">City</label>{{ form.city }}</div>
+    <div><label for="{{ form.kind.id_for_label }}">Type</label>{{ form.kind }}</div>
+    <div><label for="{{ form.level.id_for_label }}">Level</label>{{ form.level }}</div>
+  </div>
+  <label for="{{ form.description.id_for_label }}">Description</label>{{ form.description }}
+  <fieldset class="fieldset">
+    <legend>Required skills</legend>
+    <div class="checks">{{ form.skills }}</div>
+  </fieldset>
+  <button class="button button--primary" type="submit">Publish and rank candidates</button>
+</form>
+{% endblock %}

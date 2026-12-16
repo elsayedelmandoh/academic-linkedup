@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Profile &middot; Academic LinkUp{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">Candidate profile</p>
+    <h1>{{ user.full_name }}</h1>
+    <p class="lede">Skills are weighted at 1.0 and interests at 0.6 when the recommender builds your vector.</p>
+  </div>
+  <a class="button" href="{% url 'recommendations' %}">View recommendations</a>
+</header>
+
+<form method="post" class="card form">
+  {% csrf_token %}
+  <div class="grid-2">
+    <div><label for="{{ form.headline.id_for_label }}">Headline</label>{{ form.headline }}</div>
+    <div><label for="{{ form.city.id_for_label }}">City</label>{{ form.city }}</div>
+    <div><label for="{{ form.degree.id_for_label }}">Degree</label>{{ form.degree }}</div>
+    <div><label for="{{ form.graduation_year.id_for_label }}">Graduation year</label>{{ form.graduation_year }}</div>
+  </div>
+  <label for="{{ form.bio.id_for_label }}">About</label>{{ form.bio }}
+
+  <fieldset class="fieldset">
+    <legend>Skills</legend>
+    <div class="checks">{{ form.skills }}</div>
+  </fieldset>
+
+  <fieldset class="fieldset">
+    <legend>Interests</legend>
+    <div class="checks">{{ form.interests }}</div>
+  </fieldset>
+
+  <button class="button button--primary" type="submit">Save profile</button>
+</form>
+{% endblock %}

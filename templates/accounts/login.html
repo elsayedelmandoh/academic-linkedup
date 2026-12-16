@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Sign in &middot; Academic LinkUp{% endblock %}
+{% block content %}
+<section class="auth">
+  <div class="auth__intro">
+    <p class="eyebrow">Academic recruitment platform</p>
+    <h1>Where students, teachers and universities find each other.</h1>
+    <p class="lede">Universities post academic openings. Candidates keep a skill profile. A cosine-similarity recommender ranks every match and explains the score.</p>
+    <ul class="ticks">
+      <li>Postings for teaching, research, internships and scholarships</li>
+      <li>Profiles built from a shared skill vocabulary</li>
+      <li>Ranked shortlists with the score breakdown on every row</li>
+    </ul>
+  </div>
+
+  <form class="card auth__form" method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+    <h2>Sign in</h2>
+    {% if form.errors %}
+      <p class="error">That email and password did not match an account.</p>
+    {% endif %}
+    <label for="id_username">Email</label>
+    <input id="id_username" type="email" name="username" autocomplete="username" required autofocus>
+    <label for="id_password">Password</label>
+    <input id="id_password" type="password" name="password" autocomplete="current-password" required>
+    <button class="button button--primary" type="submit">Sign in</button>
+    <p class="hint">Seeded demo accounts: <code>hiring@nilevalley.example.edu</code> (university) and <code>nour.hassan@example.edu</code> (student), password <code>demo12345</code>.</p>
+  </form>
+</section>
+{% endblock %}

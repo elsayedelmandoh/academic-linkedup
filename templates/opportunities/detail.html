@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ opportunity.title }} &middot; Academic LinkUp{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">{{ opportunity.university.name }} &middot; {{ opportunity.get_kind_display }}</p>
+    <h1>{{ opportunity.title }}</h1>
+    <p class="lede">{{ opportunity.description }}</p>
+    <div class="chips">{% for skill in opportunity.skills.all %}<span class="chip">{{ skill.name }}</span>{% endfor %}</div>
+  </div>
+</header>
+
+{% if is_owner %}
+<section class="card">
+  <h2>Ranked candidates <span class="muted">&middot; {{ rows|length }} profiles scored</span></h2>
+  <table class="table table--ranked">
+    <thead><tr><th>Candidate</th><th>Score</th><th>Why this score</th></tr></thead>
+    <tbody>
+    {% for row in rows %}
+      <tr>
+        <td>
+          <strong>{{ row.profile.user.full_name }}</strong>
+          <span class="muted">{{ row.profile.headline|default:"Candidate" }}</span>
+        </td>
+        <td class="score-cell">
+          <span class="score">{{ row.result.score_percent }}</span>
+          <div class="bar bar--small"><span style="width: {{ row.result.score_percent }}%"></span></div>
+        </td>
+        <td>
+          <p class="explain">{{ row.result.explanation }}</p>
+          <div class="chips">
+            {% for skill in row.result.matched_skills %}<span class="chip chip--hit">{{ skill }}</span>{% endfor %}
+            {% for skill in row.result.missing_skills %}<span class="chip chip--miss">{{ skill }}</span>{% endfor %}
+          </div>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% elif my_match %}
+<section class="card">
+  <h2>Your match</h2>
+  <p class="big-score">{{ my_match.score_percent }}<small>cosine &times; 100</small></p>
+  <div class="bar"><span style="width: {{ my_match.score_percent }}%"></span></div>
+  <p class="explain">{{ my_match.explanation }}</p>
+</section>
+{% endif %}
+{% endblock %}

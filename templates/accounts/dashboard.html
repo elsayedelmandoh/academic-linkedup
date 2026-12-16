@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Dashboard &middot; Academic LinkUp{% endblock %}
+{% block content %}
+{% if role == 'university' %}
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">University workspace</p>
+      <h1>{{ university.name|default:user.full_name }}</h1>
+      <p class="lede">Post an opening and the recommender ranks the candidate pool against it.</p>
+    </div>
+    <a class="button button--primary" href="{% url 'opportunity-create' %}">Post an opportunity</a>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><span class="stat__value">{{ opportunities|length }}</span><span class="stat__label">Open opportunities</span></div>
+    <div class="stat"><span class="stat__value">{{ candidate_count }}</span><span class="stat__label">Candidates in the pool</span></div>
+    <div class="stat"><span class="stat__value">4.6k</span><span class="stat__label">Skill links indexed</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Your openings</h2>
+    {% if opportunities %}
+      <table class="table">
+        <thead><tr><th>Role</th><th>Type</th><th>City</th><th>Skills</th><th>Posted</th><th></th></tr></thead>
+        <tbody>
+        {% for opportunity in opportunities %}
+          <tr>
+            <td><a href="{% url 'opportunity-detail' opportunity.pk %}">{{ opportunity.title }}</a></td>
+            <td>{{ opportunity.get_kind_display }}</td>
+            <td>{{ opportunity.city|default:"&mdash;" }}</td>
+            <td class="chips">{% for skill in opportunity.skills.all %}<span class="chip">{{ skill.name }}</span>{% endfor %}</td>
+            <td class="muted">{{ opportunity.created_at|date:"j M Y" }}</td>
+            <td><a class="link-button" href="{% url 'opportunity-detail' opportunity.pk %}">Ranked candidates</a></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No openings yet. Post the first one to see the ranked shortlist.</p>
+    {% endif %}
+  </section>
+
+{% else %}
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">{{ role }} profile</p>
+      <h1>{{ user.full_name }}</h1>
+      <p class="lede">{{ profile.headline|default:"Keep your skills current; the shortlists are rebuilt from them." }}</p>
+    </div>
+    <a class="button" href="{% url 'recommendations' %}">See all recommendations</a>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><span class="stat__value">{{ profile.skill_names|length }}</span><span class="stat__label">Skills on profile</span></div>
+    <div class="stat"><span class="stat__value">{{ matches|length }}</span><span class="stat__label">Ranked matches</span></div>
+    <div class="stat"><span class="stat__value">{{ profile.city|default:"&mdash;" }}</span><span class="stat__label">City</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Top matches for you</h2>
+    {% for row in matches %}
+      <article class="match-row">
+        <div class="match-row__score"><span>{{ row.result.score_percent }}</span><small>cosine &times; 100</small></div>
+        <div class="match-row__body">
+          <h3><a href="{% url 'opportunity-detail' row.opportunity.pk %}">{{ row.opportunity.title }}</a></h3>
+          <p class="muted">{{ row.opportunity.university.name }} &middot; {{ row.opportunity.get_kind_display }} &middot; {{ row.opportunity.city }}</p>
+          <div class="bar"><span style="width: {{ row.result.score_percent }}%"></span></div>
+          <p class="explain">{{ row.result.explanation }}</p>
+        </div>
+      </article>
+    {% empty %}
+      <p class="muted">Add skills to your profile to get ranked matches.</p>
+    {% endfor %}
+  </section>
+{% endif %}
+{% endblock %}

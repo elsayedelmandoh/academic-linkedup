@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Recommendations &middot; Academic LinkUp{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">Ranked for {{ user.full_name }}</p>
+    <h1>{{ rows|length }} opportunities, best match first</h1>
+    <p class="lede">Cosine similarity between your skill vector and each opportunity's required skills.</p>
+  </div>
+  <a class="button" href="{% url 'profile' %}">Edit profile</a>
+</header>
+
+<section class="rank-list">
+  {% for row in rows %}
+    <article class="card match-row">
+      <div class="match-row__score"><span>{{ row.result.score_percent }}</span><small>cosine &times; 100</small></div>
+      <div class="match-row__body">
+        <h2><a href="{% url 'opportunity-detail' row.opportunity.pk %}">{{ row.opportunity.title }}</a></h2>
+        <p class="muted">{{ row.opportunity.university.name }} &middot; {{ row.opportunity.get_kind_display }} &middot; {{ row.opportunity.city|default:"Any city" }}</p>
+        <div class="bar"><span style="width: {{ row.result.score_percent }}%"></span></div>
+        <p class="explain">{{ row.result.explanation }}</p>
+        <div class="chips">
+          {% for skill in row.result.matched_skills %}<span class="chip chip--hit">{{ skill }}</span>{% endfor %}
+          {% for skill in row.result.missing_skills %}<span class="chip chip--miss">{{ skill }}</span>{% endfor %}
+        </div>
+      </div>
+    </article>
+  {% empty %}
+    <p class="muted">No active opportunities to rank yet.</p>
+  {% endfor %}
+</section>
+{% endblock %}
