@@ -121,11 +121,10 @@ h3 { font-size: 17px; margin: 0 0 4px; font-weight: 600; }
 .table td { padding: 16px 14px 16px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
 .table tr:last-child td { border-bottom: 0; }
 .table--ranked td { vertical-align: middle; }
-.table--openings th:nth-child(1) { width: 27%; }
-.table--openings th:nth-child(2) { width: 15%; }
-.table--openings th:nth-child(3) { width: 9%; }
-.table--openings th:nth-child(5) { width: 11%; }
-.table--openings th:nth-child(6) { width: 15%; }
+.table--openings th:nth-child(1) { width: 30%; }
+.table--openings th:nth-child(2) { width: 20%; }
+.table--openings th:nth-child(4) { width: 12%; }
+.table--openings th:nth-child(5) { width: 15%; }
 .table--ranked td:first-child { width: 24%; }
 .table--ranked td:nth-child(2) { width: 22%; }
 .table td span.muted { display: block; font-size: 12.5px; }

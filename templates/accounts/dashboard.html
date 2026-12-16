@@ -21,13 +21,12 @@
     <h2>Your openings</h2>
     {% if opportunities %}
       <table class="table table--openings">
-        <thead><tr><th>Role</th><th>Type</th><th>City</th><th>Skills</th><th>Posted</th><th></th></tr></thead>
+        <thead><tr><th>Role</th><th>Type</th><th>Skills</th><th>Posted</th><th></th></tr></thead>
         <tbody>
         {% for opportunity in opportunities %}
           <tr>
             <td><a href="{% url 'opportunity-detail' opportunity.pk %}">{{ opportunity.title }}</a></td>
-            <td>{{ opportunity.get_kind_display }}</td>
-            <td>{{ opportunity.city|default:"&mdash;" }}</td>
+            <td>{{ opportunity.get_kind_display }}{% if opportunity.city %}<span class="muted">{{ opportunity.city }}</span>{% endif %}</td>
             <td class="chips">{% for skill in opportunity.skills.all %}<span class="chip">{{ skill.name }}</span>{% endfor %}</td>
             <td class="muted">{{ opportunity.created_at|date:"j M Y" }}</td>
             <td><a class="link-button" href="{% url 'opportunity-detail' opportunity.pk %}">Ranked candidates</a></td>
